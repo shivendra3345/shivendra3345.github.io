@@ -106,6 +106,16 @@
   .walk-frame img{width:100%; height:auto;}
   .walk-cap{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; align-items:center; margin-top:18px; color:var(--muted); font-size:14px;}
 
+  /* updates */
+  .updates{background:linear-gradient(180deg,#EFF3FB,#F8FAFF); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .update-callout{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:28px; box-shadow:0 18px 48px rgba(15,27,51,.1);}
+  .update-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:22px 0 24px;}
+  .update-pill{background:var(--bg-2); border:1px solid var(--line); border-radius:12px; padding:14px 12px; text-align:center; font-size:14px; color:var(--muted);}
+  .update-pill b{display:block; font-family:'Space Grotesk',sans-serif; font-size:16px; color:var(--text); margin-bottom:2px;}
+  .update-actions{display:flex; gap:12px; flex-wrap:wrap;}
+  @media (max-width:900px){ .update-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .update-grid{grid-template-columns:1fr;} }
+
   /* features */
   .features{background:var(--bg-2);}
   .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
@@ -196,6 +206,7 @@
   <div class="nav-inner">
     <a class="brand" href="#top"><i></i>SP Solutions</a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#updates">What's New</a>
       <a href="#walkthrough">Walkthrough</a>
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
@@ -244,6 +255,28 @@
     <div><b>Your tenant</b><span>your data stays with you</span></div>
   </div>
 </div>
+
+<section id="updates" class="updates">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">New release</div>
+      <h2 class="sec-title">What's new in LOOP Helpdesk</h2>
+      <p class="sec-lede">The latest release adds custom forms, precision filtering, saved filter subscriptions and one-click schema provisioning.</p>
+    </div>
+    <div class="update-callout">
+      <div class="update-grid">
+        <div class="update-pill"><b>Custom Forms</b>Build and publish SharePoint-backed forms directly from Helpdesk.</div>
+        <div class="update-pill"><b>Filter Builder</b>Search tickets by requester, status, category, dates and more.</div>
+        <div class="update-pill"><b>Subscriptions</b>Save and reuse filters as one-click chips with defaults.</div>
+        <div class="update-pill"><b>Schema Provisioning</b>Set up or verify lists and columns in one action.</div>
+      </div>
+      <div class="update-actions">
+        <a class="btn btn-outline" href="loop-helpdesk-whats-new.html" data-gc="view-whats-new">View full update details</a>
+        <a class="btn btn-dl" href="LOOP-trial.sppkg" download data-gc="download-helpdesk-sppkg">Download latest trial</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <section id="walkthrough" class="walk">
   <div class="wrap">

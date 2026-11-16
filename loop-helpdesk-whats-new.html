@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's New | LOOP Helpdesk SPFx</title>
+  <meta name="description" content="Latest LOOP Helpdesk SPFx release updates: custom forms, filter builder, subscriptions, and schema provisioning.">
+  <style>
+    :root{--navy:#0F1B33;--amber:#FFB020;--line:#DCE3EF;--bg:#F7F9FD}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#1B2536}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(15,27,51,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+    .topbar .inner{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{color:#fff;text-decoration:none;font-weight:700}
+    .back{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;background:var(--amber);color:#1B1300;text-decoration:none;font-weight:600}
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="index.html">SP Solutions</a>
+    <a class="back" href="index.html#updates">Back to homepage updates</a>
+  </div>
+</header>
+
+<section class="lh-new" id="whats-new">
+  <style>
+    .lh-new{--ink:#1B1F3B;--muted:#64748B;--brand:#3B3FC4;--soft:#C7CAF5;--bg:#F3F4FA;
+      font-family:inherit;color:var(--ink);background:var(--bg);padding:64px 20px}
+    .lh-new *{box-sizing:border-box}
+    .lh-new .wrap{max-width:1120px;margin:0 auto}
+    .lh-new .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;
+      text-transform:uppercase;color:var(--brand);background:#fff;border:1px solid var(--soft);
+      border-radius:999px;padding:4px 12px;margin-bottom:14px}
+    .lh-new h2{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px}
+    .lh-new .lead{font-size:18px;color:var(--muted);max-width:720px;margin:0 0 40px}
+    .lh-new .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:56px}
+    .lh-new .tile{background:#fff;border:1px solid var(--soft);border-radius:12px;padding:20px}
+    .lh-new .tile b{display:block;font-size:17px;margin-bottom:6px}
+    .lh-new .tile span{font-size:15px;color:var(--muted)}
+    .lh-new .feature{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;margin-bottom:64px}
+    .lh-new .feature.flip .shot{order:2}
+    .lh-new .shot img{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--soft);
+      border-radius:12px;box-shadow:0 8px 24px rgba(27,31,59,.10)}
+    .lh-new .shot img + img{margin-top:16px}
+    .lh-new h3{font-size:24px;margin:0 0 10px}
+    .lh-new .copy p{color:var(--muted);font-size:16px;margin:0 0 16px}
+    .lh-new ul{list-style:none;padding:0;margin:0}
+    .lh-new li{position:relative;padding-left:28px;margin-bottom:10px;font-size:15px}
+    .lh-new li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;
+      background:var(--brand);box-shadow:inset 0 0 0 4px var(--soft)}
+    .lh-new li strong{color:var(--ink)}
+    @media (max-width:860px){.lh-new .feature{grid-template-columns:1fr;gap:20px}.lh-new .feature.flip .shot{order:0}}
+  </style>
+
+  <div class="wrap">
+    <span class="eyebrow">New release</span>
+    <h2>What's new in Loop Helpdesk SPFx</h2>
+    <p class="lead">Custom forms, precision filtering, saved filter subscriptions and one-click schema provisioning, all inside your SharePoint Helpdesk.</p>
+
+    <div class="grid4">
+      <div class="tile"><b>Custom Forms</b><span>Admins design SharePoint-backed forms that open directly from Helpdesk.</span></div>
+      <div class="tile"><b>Filter Builder</b><span>Filter tickets by ID, title, requester, status, category and dates.</span></div>
+      <div class="tile"><b>Filter Subscriptions</b><span>Save, rename and set default filters as one-click chips.</span></div>
+      <div class="tile"><b>Schema Provisioning</b><span>Deploy or verify every list and column with a single click.</span></div>
+    </div>
+
+    <div class="feature">
+      <div class="shot">
+        <img src="images/loop-helpdesk/custom-form-designer.png" alt="Loop Helpdesk New Form Designer with form title, associated list and typed form fields" loading="lazy">
+        <img src="images/loop-helpdesk/custom-form-card.png" alt="Published Training Resource Request Form card with New, Manage Fields and Remove buttons" loading="lazy">
+      </div>
+      <div class="copy">
+        <h3>Custom Forms</h3>
+        <p>Build request forms for anything your team handles, without leaving Helpdesk.</p>
+        <ul>
+          <li><strong>Form Designer:</strong> set a title, description and the SharePoint list that stores responses.</li>
+          <li><strong>Typed columns:</strong> Text, Multiple Lines and more, each optionally required.</li>
+          <li><strong>Auto-created lists:</strong> one dedicated list per form, provisioned on save.</li>
+          <li><strong>Manage Fields:</strong> add or delete columns after the form is live.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="shot">
+        <img src="images/loop-helpdesk/filter-builder.png" alt="Filter Builder with ticket ID, title, requester, status, category and date range filters" loading="lazy">
+      </div>
+      <div class="copy">
+        <h3>Filter Builder</h3>
+        <p>Find exactly the tickets you need, fast.</p>
+        <ul>
+          <li><strong>Match modes:</strong> contains or exact match on title and requester, plus ticket ID lookup.</li>
+          <li><strong>Date ranges:</strong> pick created or modified date, a custom range, or Today, Yesterday, Last 7 Days, This Month.</li>
+          <li><strong>Applied summary:</strong> always see which filters are in effect.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="shot">
+        <img src="images/loop-helpdesk/filter-subscriptions.png" alt="My Filter Subscriptions with saved filter chips such as HR-New and Open and In Progress-hr" loading="lazy">
+      </div>
+      <div class="copy">
+        <h3>Filter Subscriptions</h3>
+        <p>Save the views you use every day and switch between them in one click.</p>
+        <ul>
+          <li><strong>Save Current Filter</strong> turns any Filter Builder setup into a named chip.</li>
+          <li><strong>Rename, Set Default, Delete</strong> to keep your views tidy.</li>
+          <li><strong>Default view</strong> loads automatically when you open Helpdesk.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="feature flip">
+      <div class="shot">
+        <img src="images/loop-helpdesk/schema-provisioning.png" alt="Helpdesk Solution Schema Provisioning with preflight check execution log" loading="lazy">
+      </div>
+      <div class="copy">
+        <h3>Schema Provisioning</h3>
+        <p>Deploy the exact list structures Helpdesk needs, with a single click.</p>
+        <ul>
+          <li><strong>Provision All Lists &amp; Schemas</strong> for a brand-new site.</li>
+          <li><strong>Provision Missing Lists/Columns Only</strong> as a safe top-up after upgrades.</li>
+          <li><strong>Preflight Schema Check</strong> verifies the admin group and every list without making changes.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
