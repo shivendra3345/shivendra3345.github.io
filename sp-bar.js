@@ -40,6 +40,7 @@
     "#sp-foot a:hover{border-color:#FFB020}" +
     "#sp-foot a span{display:block;font-weight:400;color:#8FA3C4;font-size:13px;margin-top:2px}" +
     "#sp-foot a[aria-current=page]{border-color:rgba(255,176,32,.5)}" +
+    "#sp-foot .spf-copy{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#8FA3C4}" +
     "@media (max-width:520px){#sp-bar .spb-brand span{display:none}#sp-bar .spb-brand{margin-right:2px}}" +
     "@media (max-width:760px){#sp-bar .spb-in{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}#sp-bar .spb-in.spb-end{-webkit-mask-image:none;mask-image:none}}" +
     "@media print{#sp-bar,#sp-foot{display:none!important}}";
@@ -97,6 +98,10 @@
       li.appendChild(link(s, "", esc(s.name) + "<span>" + (s.match(path) ? "You're here" : esc(s.desc)) + "</span>"));
       ul.appendChild(li);
     });
+    var copy = document.createElement("p");
+    copy.className = "spf-copy";
+    copy.textContent = "\u00A9 " + new Date().getFullYear() + " SP Solutions. All rights reserved. Content and code on spsolutions.tech may not be copied or republished without permission.";
+    f.querySelector(".spf-in").appendChild(copy);
     document.body.appendChild(f);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addFoot);
