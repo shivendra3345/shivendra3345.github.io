@@ -59,12 +59,12 @@
   /* nav */
   .nav{position:sticky; top:0; z-index:50; background:rgba(15,27,51,.96); backdrop-filter:blur(8px);}
   .nav-inner{max-width:1120px; margin:0 auto; padding:10px 24px; display:flex; align-items:center; gap:16px;}
-  .brand{font:700 18px 'Space Grotesk',sans-serif; color:#fff; text-decoration:none; display:flex; align-items:center; gap:8px; margin-right:auto;}
+  .brand{font:700 18px 'Space Grotesk',sans-serif; color:#fff; text-decoration:none; display:flex; align-items:center; gap:8px; margin-right:auto; white-space:nowrap; flex:none;}
   .brand i{width:10px; height:10px; border-radius:50%; background:var(--amber); display:inline-block;}
-  .nav-links{display:flex; gap:22px; align-items:center;}
-  .nav-links a{color:#C9D5EA; text-decoration:none; font-size:15px; font-weight:500;}
+  .nav-links{display:flex; gap:20px; align-items:center;}
+  .nav-links a{color:#C9D5EA; text-decoration:none; font-size:15px; font-weight:500; white-space:nowrap;}
   .nav-links a:hover{color:#fff;}
-  .nav .btn{gap:0; min-height:42px; padding:8px 18px; font-size:15px;}
+  .nav .btn{gap:0; min-height:42px; padding:8px 18px; font-size:15px; white-space:nowrap; flex:none;}
   .nav-toggle{display:none; width:44px; height:44px; background:transparent; border:1px solid rgba(255,255,255,.3); border-radius:8px; cursor:pointer; position:relative;}
   .nav-toggle .bars,.nav-toggle .bars::before,.nav-toggle .bars::after{position:absolute; left:11px; width:20px; height:2px; background:#fff; content:''; transition:.2s;}
   .nav-toggle .bars{top:20px;} .nav-toggle .bars::before{left:0; top:-6px;} .nav-toggle .bars::after{left:0; top:6px;}
@@ -126,6 +126,28 @@
   .card p{margin:0; color:var(--muted); font-size:15.5px;}
   @media (max-width:900px){ .grid3{grid-template-columns:1fr 1fr;} }
   @media (max-width:600px){ .grid3{grid-template-columns:1fr;} section{padding:60px 0;} }
+
+  /* product screens */
+  .screens{background:var(--bg-2);}
+  .shots-grid{column-count:3; column-gap:22px;}
+  .shotcard{break-inside:avoid; margin:0 0 22px; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:#fff; box-shadow:0 14px 40px rgba(15,27,51,.10);}
+  .shotcard .bar{height:30px; background:#E9EEF7; display:flex; align-items:center; gap:6px; padding:0 12px;}
+  .shotcard .bar i{width:10px; height:10px; border-radius:50%; background:#C3CDE0;}
+  .shotcard img{width:100%; height:auto; display:block;}
+  .shotcard figcaption{padding:15px 17px;}
+  .shotcard figcaption b{display:block; font-family:'Space Grotesk',sans-serif; font-size:16px; color:var(--text); margin-bottom:3px;}
+  .shotcard figcaption span{color:var(--muted); font-size:14.5px;}
+  @media (max-width:900px){ .shots-grid{column-count:2;} }
+  @media (max-width:600px){ .shots-grid{column-count:1;} }
+
+  /* key benefits */
+  .benefits{background:var(--bg);}
+  .kpi{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .kpi .k{background:var(--bg-2); border:1px solid var(--line); border-radius:var(--r); padding:26px;}
+  .kpi .k b{display:block; font-family:'Space Grotesk',sans-serif; font-size:30px; color:var(--blue); line-height:1; margin-bottom:10px;}
+  .kpi .k h3{font-size:17px; margin-bottom:6px;} .kpi .k p{margin:0; color:var(--muted); font-size:14.5px;}
+  @media (max-width:900px){ .kpi{grid-template-columns:1fr 1fr;} }
+  @media (max-width:520px){ .kpi{grid-template-columns:1fr;} }
 
   /* steps */
   .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; counter-reset:s; padding:0; list-style:none; margin:0;}
@@ -210,6 +232,7 @@
       <a href="#updates">What's New</a>
       <a href="#walkthrough">Walkthrough</a>
       <a href="#features">Features</a>
+      <a href="#benefits">Benefits</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
       <a href="about.html">About &amp; Portfolio</a>
@@ -284,14 +307,41 @@
     <div class="center">
       <div class="eyebrow">Product walkthrough</div>
       <h2 class="sec-title">See how the Helpdesk works</h2>
-      <p class="sec-lede">One walkthrough of the dashboard and the ticket flow, from a request coming in to it being resolved.</p>
+      <p class="sec-lede">A walkthrough of the dashboard and the ticket flow, from a request coming in to it being resolved. For every feature screen by screen, open the full product walkthrough.</p>
     </div>
     <a class="walk-frame" href="SharePoint%20Helpdesk%20Dashboard%20Walkthrough.png" target="_blank" rel="noopener" aria-label="Open the walkthrough image full size">
       <img src="SharePoint%20Helpdesk%20Dashboard%20Walkthrough.png" alt="SharePoint Helpdesk dashboard walkthrough" loading="lazy" width="1200" height="800">
     </a>
     <div class="walk-cap">
       <span>Tap or click the image to open it full size.</span>
-      <a class="btn btn-dl" href="LOOP-trial.sppkg" download data-gc="download-helpdesk-sppkg">Try it yourself: download the trial</a>
+      <div class="cta-row" style="margin:0">
+        <a class="btn btn-outline" href="LOOP%20Helpdesk%20%E2%80%94%20Product%20Walkthrough.pdf" target="_blank" rel="noopener" data-gc="view-walkthrough-pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+          View full walkthrough (PDF)
+        </a>
+        <a class="btn btn-dl" href="LOOP-trial.sppkg" download data-gc="download-helpdesk-sppkg">Try it yourself: download the trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" class="screens">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Screen by screen</div>
+      <h2 class="sec-title">See every screen</h2>
+      <p class="sec-lede">Real screens from LOOP Helpdesk &mdash; the dashboard your team lands on, the ticket detail, the knowledge base, custom forms, reports and one-click setup.</p>
+    </div>
+    <div class="shots-grid">
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/dashboard-queue.png" alt="LOOP Helpdesk dashboard with status cards, smart tabs and the ticket list" loading="lazy" width="1224" height="1428"><figcaption><b>The dashboard</b><span>Status cards, smart tabs, saved views and the full ticket list &mdash; the screen everyone lands on.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/ticket-detail.png" alt="LOOP Helpdesk ticket detail with status, priority, SLA, assignment and activity" loading="lazy" width="1300" height="990"><figcaption><b>Ticket detail</b><span>Work a ticket from one screen: status, priority, SLA timers, assignment, activity and private notes.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/knowledge-base.png" alt="LOOP Helpdesk knowledge base with searchable, categorised articles" loading="lazy" width="1202" height="1392"><figcaption><b>Knowledge base</b><span>Searchable, approved articles by category that deflect common tickets before they are raised.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/custom-forms.png" alt="LOOP Helpdesk custom form designer with typed fields" loading="lazy" width="1300" height="859"><figcaption><b>Custom forms</b><span>Design no-code request forms; a dedicated SharePoint list is created for each one automatically.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/reports.png" alt="LOOP Helpdesk reports with created-versus-resolved chart and breakdowns" loading="lazy" width="1300" height="991"><figcaption><b>Reports</b><span>Created-vs-resolved trends, resolution and first-response times, and breakdowns for managers.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/schema-provisioning.png" alt="LOOP Helpdesk schema provisioning screen with an execution log" loading="lazy" width="1300" height="942"><figcaption><b>One-click setup</b><span>Provision or verify every list and column, with a read-only preflight check before you change anything.</span></figcaption></figure>
+    </div>
+    <div class="center" style="margin-top:36px">
+      <a class="btn btn-outline" href="LOOP%20Helpdesk%20%E2%80%94%20Product%20Walkthrough.pdf" target="_blank" rel="noopener" data-gc="view-walkthrough-pdf">View the full walkthrough (PDF)</a>
     </div>
   </div>
 </section>
@@ -301,15 +351,34 @@
     <div class="center">
       <div class="eyebrow">What you get</div>
       <h2 class="sec-title">Everything a support team needs, nothing it doesn't</h2>
-      <p class="sec-lede">A helpdesk that feels native because it is native to SharePoint and Microsoft 365.</p>
+      <p class="sec-lede">A full helpdesk for users, agents and admins &mdash; native because it is built on SharePoint and Microsoft 365.</p>
     </div>
     <div class="grid3">
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Ticket tracking</h3><p>Raise, view and update tickets in one place, with status, priority and a full history behind every request.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 004 4h4a4 4 0 014 4v4M6 3L3 6m3-3l3 3m9 15l-3-3m3 3l3-3"/></svg></div><h3>Category routing</h3><p>Pick a category and the ticket goes to the right team, so requests land with the right people straight away.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 20a6 6 0 00-3-5.2"/></svg></div><h3>Groups and permissions</h3><p>Use your existing SharePoint groups to decide who can submit, who works tickets and who is copied in.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg></div><h3>Power Automate ready</h3><p>Connect flows for email alerts, escalations and approvals. Add the automation your team needs on top.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h3>Your data, your tenant</h3><p>Tickets are stored in SharePoint lists in your own Microsoft 365. No outside database and no third-party servers.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 00-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 005.4-5.4l-2.4 2.4-2.6-.6-.6-2.6 2.6-2.2z"/></svg></div><h3>Admin provisioning</h3><p>A built-in admin option sets up the lists and groups for you, so setup takes minutes rather than days.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Ticket tracking</h3><p>Raise a ticket for yourself or on behalf of a colleague, then follow it from status cards, smart tabs and a full activity history.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 004 4h4a4 4 0 014 4v4M6 3L3 6m3-3l3 3m9 15l-3-3m3 3l3-3"/></svg></div><h3>Routing &amp; SLA</h3><p>Category and department route each request to the right team, with optional priority and SLA timers for first response and resolution.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM20 18v3H6.5"/><path d="M8 7h8M8 11h6"/></svg></div><h3>Knowledge base</h3><p>Searchable, approved articles answer common questions before a ticket is raised, with featured articles, categories and an approval workflow.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div><h3>Custom forms</h3><p>Build no-code request forms for HR, access, onboarding or facilities. A dedicated SharePoint list is created for each one automatically.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Reports &amp; CSV</h3><p>Created-vs-resolved trends, average resolution and first-response times, and breakdowns by category, assignee, priority and status &mdash; exportable to CSV.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></div><h3>Filters &amp; saved views</h3><p>Build a precise filter once &mdash; by requester, status, category or date range &mdash; then save it as a one-click personal view and reuse it.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 6H12a3 3 0 013 3v0M8.5 18H12a3 3 0 003-3v0"/></svg></div><h3>Merge &amp; work notes</h3><p>Combine duplicate tickets so work is never repeated, and keep private work notes that admins and agents see but requesters never do.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0113 0M16 4.5a3.5 3.5 0 010 7M18 20a6 6 0 00-3-5.2"/></svg></div><h3>Roles &amp; permissions</h3><p>Admin, agent and author roles follow your existing SharePoint groups, and &ldquo;View as&rdquo; previews the experience each role sees.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div><h3>Your data, your tenant</h3><p>Tickets, articles and notes live in SharePoint lists you own. No outside database, no third-party servers, and Power Automate ready for alerts.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="benefits" class="benefits">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Key benefits</div>
+      <h2 class="sec-title">What your organisation gains</h2>
+      <p class="sec-lede">The outcomes a SharePoint-native helpdesk delivers, beyond the feature list.</p>
+    </div>
+    <div class="kpi">
+      <div class="k"><b>Faster</b><h3>resolution</h3><p>One queue, clear owners and merged duplicates mean requests move instead of getting lost.</p></div>
+      <div class="k"><b>Fewer</b><h3>repeat tickets</h3><p>A searchable knowledge base answers common questions, so the same issue is not solved twice.</p></div>
+      <div class="k"><b>Full</b><h3>visibility</h3><p>Filters, reports and CSV export give managers evidence on volumes, workload and response times.</p></div>
+      <div class="k"><b>Zero</b><h3>extra servers</h3><p>It lives in your SharePoint and uses your existing security &mdash; nothing new to host, patch or back up.</p></div>
     </div>
   </div>
 </section>
