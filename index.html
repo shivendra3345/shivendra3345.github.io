@@ -129,16 +129,15 @@
 
   /* product screens */
   .screens{background:var(--bg-2);}
-  .shots-grid{column-count:3; column-gap:22px;}
-  .shotcard{break-inside:avoid; margin:0 0 22px; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:#fff; box-shadow:0 14px 40px rgba(15,27,51,.10);}
+  .shots-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:start;}
+  .shotcard{margin:0; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; background:#fff; box-shadow:0 14px 40px rgba(15,27,51,.10);}
   .shotcard .bar{height:30px; background:#E9EEF7; display:flex; align-items:center; gap:6px; padding:0 12px;}
   .shotcard .bar i{width:10px; height:10px; border-radius:50%; background:#C3CDE0;}
   .shotcard img{width:100%; height:auto; display:block;}
   .shotcard figcaption{padding:15px 17px;}
   .shotcard figcaption b{display:block; font-family:'Space Grotesk',sans-serif; font-size:16px; color:var(--text); margin-bottom:3px;}
   .shotcard figcaption span{color:var(--muted); font-size:14.5px;}
-  @media (max-width:900px){ .shots-grid{column-count:2;} }
-  @media (max-width:600px){ .shots-grid{column-count:1;} }
+  @media (max-width:760px){ .shots-grid{grid-template-columns:1fr;} }
 
   /* key benefits */
   .benefits{background:var(--bg);}
@@ -330,15 +329,15 @@
     <div class="center">
       <div class="eyebrow">Screen by screen</div>
       <h2 class="sec-title">See every screen</h2>
-      <p class="sec-lede">Real screens from LOOP Helpdesk &mdash; the dashboard your team lands on, the ticket detail, the knowledge base, custom forms, reports and one-click setup.</p>
+      <p class="sec-lede">Real screens from LOOP Helpdesk &mdash; the dashboard your team lands on, raising and working a ticket, the knowledge base, custom forms and reports.</p>
     </div>
     <div class="shots-grid">
-      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/dashboard-queue.png" alt="LOOP Helpdesk dashboard with status cards, smart tabs and the ticket list" loading="lazy" width="1224" height="1428"><figcaption><b>The dashboard</b><span>Status cards, smart tabs, saved views and the full ticket list &mdash; the screen everyone lands on.</span></figcaption></figure>
-      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/ticket-detail.png" alt="LOOP Helpdesk ticket detail with status, priority, SLA, assignment and activity" loading="lazy" width="1300" height="990"><figcaption><b>Ticket detail</b><span>Work a ticket from one screen: status, priority, SLA timers, assignment, activity and private notes.</span></figcaption></figure>
-      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/knowledge-base.png" alt="LOOP Helpdesk knowledge base with searchable, categorised articles" loading="lazy" width="1202" height="1392"><figcaption><b>Knowledge base</b><span>Searchable, approved articles by category that deflect common tickets before they are raised.</span></figcaption></figure>
-      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/custom-forms.png" alt="LOOP Helpdesk custom form designer with typed fields" loading="lazy" width="1300" height="859"><figcaption><b>Custom forms</b><span>Design no-code request forms; a dedicated SharePoint list is created for each one automatically.</span></figcaption></figure>
-      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/reports.png" alt="LOOP Helpdesk reports with created-versus-resolved chart and breakdowns" loading="lazy" width="1300" height="991"><figcaption><b>Reports</b><span>Created-vs-resolved trends, resolution and first-response times, and breakdowns for managers.</span></figcaption></figure>
-      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/schema-provisioning.png" alt="LOOP Helpdesk schema provisioning screen with an execution log" loading="lazy" width="1300" height="942"><figcaption><b>One-click setup</b><span>Provision or verify every list and column, with a read-only preflight check before you change anything.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/walk-dashboard.png" alt="LOOP Helpdesk dashboard with status cards, saved views and the ticket list" loading="lazy" width="1400" height="676"><figcaption><b>The dashboard</b><span>Status cards, smart tabs, saved views and the full ticket list &mdash; the screen everyone lands on.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/walk-raise-ticket.png" alt="LOOP Helpdesk new-ticket form with category, priority, SLA target and attachments" loading="lazy" width="1400" height="660"><figcaption><b>Raise a ticket</b><span>A guided form &mdash; category, priority, SLA target and attachments &mdash; for yourself or on behalf of a colleague.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/walk-work-ticket.png" alt="LOOP Helpdesk ticket detail with status, priority, SLA timers, assignment and activity" loading="lazy" width="1400" height="672"><figcaption><b>Work a ticket</b><span>One screen for status, priority, SLA timers, assignment, activity and private work notes.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/walk-knowledge-base.png" alt="LOOP Helpdesk knowledge base with searchable, categorised articles" loading="lazy" width="1400" height="671"><figcaption><b>Knowledge base</b><span>Searchable, approved articles by category that deflect common tickets before they are raised.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/walk-custom-forms.png" alt="LOOP Helpdesk custom form designer with typed fields" loading="lazy" width="1400" height="688"><figcaption><b>Custom forms</b><span>Design no-code request forms; a dedicated SharePoint list is created for each one automatically.</span></figcaption></figure>
+      <figure class="shotcard"><div class="bar"><i></i><i></i><i></i></div><img src="images/loop-helpdesk/walk-reports.png" alt="LOOP Helpdesk reports with created-versus-resolved chart and breakdowns" loading="lazy" width="1400" height="673"><figcaption><b>Reports</b><span>Created-vs-resolved trends, resolution and first-response times, and breakdowns for managers.</span></figcaption></figure>
     </div>
     <div class="center" style="margin-top:36px">
       <a class="btn btn-outline" href="LOOP%20Helpdesk%20%E2%80%94%20Product%20Walkthrough.pdf" target="_blank" rel="noopener" data-gc="view-walkthrough-pdf">View the full walkthrough (PDF)</a>
