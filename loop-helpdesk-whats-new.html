@@ -65,7 +65,45 @@
   <div class="wrap">
     <span class="eyebrow">New release</span>
     <h2>What's new in Loop Helpdesk SPFx</h2>
-    <p class="lead">Custom forms, precision filtering, saved filter subscriptions and one-click schema provisioning, all inside your SharePoint Helpdesk.</p>
+    <p class="lead">Version 1.0.0.8: automatic routing, change requests, a folder-based knowledge base and a SharePoint error log, all inside your SharePoint Helpdesk.</p>
+
+    <div class="grid4">
+      <div class="tile"><b>LOOP Agent</b><span>Rules assign new tickets and suggest knowledge base articles.</span></div>
+      <div class="tile"><b>Change Requests</b><span>Convert a ticket, approve the change and complete it.</span></div>
+      <div class="tile"><b>Knowledge Folders</b><span>Folder tree, on-page reader and export to CSV or PDF.</span></div>
+      <div class="tile"><b>Error Log</b><span>Failed SharePoint requests recorded for admins.</span></div>
+    </div>
+
+    <div class="feature" style="grid-template-columns:1fr">
+      <div class="copy">
+        <h3>LOOP Agent</h3>
+        <ul>
+          <li><strong>Routing rules:</strong> match on keywords and category and assign the right people. Admins edit the rules in SharePoint.</li>
+          <li><strong>Article suggestions:</strong> attach relevant knowledge base articles to a ticket.</li>
+        </ul>
+        <h3>Change Requests</h3>
+        <ul>
+          <li><strong>Convert a ticket:</strong> it keeps its ID and history.</li>
+          <li><strong>Plan the change:</strong> risk, impact, rollback plan and schedule.</li>
+          <li><strong>Approve and complete:</strong> the decision and who made it are recorded.</li>
+        </ul>
+        <h3>Knowledge base</h3>
+        <ul>
+          <li><strong>Folders:</strong> authors and admins create, rename, move and delete folders.</li>
+          <li><strong>On-page reader:</strong> breadcrumb, Back, Previous and Next.</li>
+          <li><strong>Export:</strong> articles to CSV, a folder to one PDF, or a single article with Save as PDF.</li>
+        </ul>
+        <h3>Guides and diagnostics</h3>
+        <ul>
+          <li><strong>Built-in guides:</strong> versioned and refreshed on upgrade, with a What&rsquo;s new page.</li>
+          <li><strong>Admin-only guides:</strong> protected with SharePoint permissions, not only hidden.</li>
+          <li><strong>Error log:</strong> time, person, page, action and SharePoint&rsquo;s message for each failed request.</li>
+        </ul>
+        <p><strong>Upgrading:</strong> replace the package in your App Catalog, then run &ldquo;Provision Missing Lists/Columns Only&rdquo; in Admin Setup.</p>
+      </div>
+    </div>
+
+    <h3>Also included from earlier releases</h3>
 
     <div class="grid4">
       <div class="tile"><b>Custom Forms</b><span>Admins design SharePoint-backed forms that open directly from Helpdesk.</span></div>
