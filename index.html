@@ -285,14 +285,14 @@
     <div class="center">
       <div class="eyebrow">New release</div>
       <h2 class="sec-title">What's new in LOOP Helpdesk</h2>
-      <p class="sec-lede">Version 1.0.0.8 adds automatic ticket routing, change requests, a folder-based knowledge base and a SharePoint error log.</p>
+      <p class="sec-lede">Version 1.0.0.9 adds approvals and e-mail designs for custom forms, a My requests page with drafts, folders for forms, and optional e-mail sending through Power Automate.</p>
     </div>
     <div class="update-callout">
       <div class="update-grid">
-        <div class="update-pill"><b>LOOP Agent</b>Rules assign new tickets by keyword and category, and suggest knowledge base articles.</div>
-        <div class="update-pill"><b>Change Requests</b>Convert a ticket into a change request, approve it and complete it, keeping its history.</div>
-        <div class="update-pill"><b>Knowledge Folders</b>A folder tree, an on-page reader, and export to CSV or PDF.</div>
-        <div class="update-pill"><b>Error Log</b>Failed SharePoint requests are recorded so admins can find and fix them.</div>
+        <div class="update-pill"><b>Form Approvals</b>Each form can need an approver, who approves or rejects from a My approvals list.</div>
+        <div class="update-pill"><b>E-mail Designs</b>Rules per form, locked designs with pictures, a live preview and an e-mail log.</div>
+        <div class="update-pill"><b>My Requests</b>Read what you sent, save a draft, or copy a request as a new one.</div>
+        <div class="update-pill"><b>Form Folders</b>A folder tree groups forms by campaign, department or use case.</div>
       </div>
       <div class="update-actions">
         <a class="btn btn-outline" href="loop-helpdesk-whats-new.html" data-gc="view-whats-new">View full update details</a>
@@ -357,7 +357,7 @@
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div><h3>Ticket tracking</h3><p>Raise a ticket for yourself or on behalf of a colleague, then follow it from status cards, smart tabs and a full activity history.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3v6a4 4 0 004 4h4a4 4 0 014 4v4M6 3L3 6m3-3l3 3m9 15l-3-3m3 3l3-3"/></svg></div><h3>Routing &amp; SLA</h3><p>Category and department route each request to the right team, with optional priority and SLA timers for first response and resolution.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5zM20 18v3H6.5"/><path d="M8 7h8M8 11h6"/></svg></div><h3>Knowledge base</h3><p>Searchable, approved articles in folders, with an approval workflow, an on-page reader, share links and export to CSV or PDF. Built-in guides cover the helpdesk itself.</p></div>
-      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div><h3>Custom forms</h3><p>Build no-code request forms for HR, access, onboarding or facilities. A dedicated SharePoint list is created for each one automatically.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></div><h3>Custom forms</h3><p>Build no-code request forms for HR, access, onboarding or facilities, with person fields, an optional approver and e-mails you design. A dedicated SharePoint list is created for each one automatically, and a folder tree keeps many forms organised.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>Reports &amp; CSV</h3><p>Created-vs-resolved trends, average resolution and first-response times, and breakdowns by category, assignee, priority and status &mdash; exportable to CSV.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7 8v6l-4-2v-4z"/></svg></div><h3>Filters &amp; saved views</h3><p>Build a precise filter once &mdash; by requester, status, category or date range &mdash; then save it as a one-click personal view and reuse it.</p></div>
       <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="12" r="2.5"/><path d="M8.5 6H12a3 3 0 013 3v0M8.5 18H12a3 3 0 003-3v0"/></svg></div><h3>Merge &amp; work notes</h3><p>Combine duplicate tickets so work is never repeated, and keep private work notes that admins and agents see but requesters never do.</p></div>
@@ -432,7 +432,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
           Download LOOP-trial.sppkg
         </a>
-        <div class="file">SharePoint package (.sppkg) &middot; Trial build &middot; version 1.0.0.8 &middot; 15-day trial</div>
+        <div class="file">SharePoint package (.sppkg) &middot; Trial build &middot; version 1.0.0.9 &middot; 15-day trial</div>
         <div class="full">
           <b>Want the full version or a custom setup?</b>
           Email <a href="mailto:hello@spsolutions.tech?subject=LOOP%20Helpdesk%20full%20version%20enquiry" data-gc="enquire-full-version">hello@spsolutions.tech</a> for pricing, licensing and tailoring to your process.
@@ -493,7 +493,7 @@
     <div class="faq">
       <details><summary>What do I need to install it?</summary><p>A Microsoft 365 tenant with SharePoint Online, and someone with App Catalog admin rights to deploy the package.</p></details>
       <details><summary>Where is my ticket data stored?</summary><p>In SharePoint lists in your own tenant. Nothing is sent to an outside database or to us.</p></details>
-      <details><summary>How do alerts and automation work?</summary><p>The helpdesk is designed to work with Power Automate. You can build flows for new-ticket emails, escalations, reminders and approvals using the list data.</p></details>
+      <details><summary>How do alerts and automation work?</summary><p>The helpdesk is designed to work with Power Automate. You can build flows for escalations and reminders from the list data. There is also an optional setting that queues every helpdesk e-mail in a SharePoint list, so a flow you build can send them, for example from a shared mailbox.</p></details>
       <details><summary>I already have an earlier version. How do I upgrade?</summary><p>Upload the new package to your App Catalog, replacing the old one, then open Admin Setup and run &ldquo;Provision Missing Lists/Columns Only&rdquo;. This adds the new lists and columns and refreshes the built-in guides.</p></details>
       <details><summary>Is the trial really free?</summary><p>Yes. Download the trial package, deploy it and evaluate it. If you want the full version or changes for your process, email us.</p></details>
       <details><summary>Can you customise it for my organisation?</summary><p>Yes. We offer set-up help and tailoring, such as categories, routing, views and automation. Email <a href="mailto:hello@spsolutions.tech" data-gc="email-contact">hello@spsolutions.tech</a> with your needs.</p></details>
