@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOOP CRM for SharePoint | SP Solutions</title>
+  <meta name="description" content="LOOP CRM is a SharePoint Framework web part for leads, deals, accounts, contacts and tasks, with forecasting, workflows, quotes, client delivery tracking and printable client summaries. All data stays in your own SharePoint lists. Free 15-day trial.">
+  <style>
+    :root{--navy:#0F1B33;--amber:#FFB020;--line:#DCE3EF;--bg:#F7F9FD;--ink:#1B2536;--muted:#5B6678;--brand:#3B3FC4;--soft:#C7CAF5}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.55}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(15,27,51,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+    .topbar .inner{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{color:#fff;text-decoration:none;font-weight:700}
+    .back{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;background:var(--amber);color:#1B1300;text-decoration:none;font-weight:600}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+    .hero{background:var(--navy);color:#fff;padding:56px 0 48px}
+    .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+    h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 14px}
+    .hero p{font-size:18px;color:#C9D3E6;max-width:760px;margin:0 0 24px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;min-height:46px;padding:11px 22px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent}
+    .btn-a{background:var(--amber);color:#1B1300}
+    .btn-o{border-color:#8FA2C7;color:#fff}
+    .btn-d{background:var(--brand);color:#fff}
+    .btn-od{border-color:var(--brand);color:var(--brand)}
+    section{padding:44px 0}
+    h2{font-size:28px;margin:0 0 12px}
+    h3{font-size:19px;margin:0 0 6px}
+    .lead{color:var(--muted);font-size:17px;max-width:800px;margin:0 0 24px}
+    .notice{background:#FFF6E0;border:1px solid #F3D48A;border-radius:12px;padding:16px 20px;margin:0 0 8px}
+    .notice b{color:#7A4B00}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+    .card p{margin:0;color:var(--muted);font-size:15px}
+    ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+    ol.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+    ol.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+    ol.steps b{display:block}
+    ol.steps span{color:var(--muted);font-size:15px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:760px){.two{grid-template-columns:1fr}}
+    .yes,.no{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+    .yes{border-top:4px solid #2E9E5B}.no{border-top:4px solid #C2410C}
+    ul.tight{margin:8px 0 0;padding-left:20px}
+    ul.tight li{margin-bottom:6px;font-size:15px}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+    th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:#EEF2FA}
+    .dl{background:#fff;border:2px solid var(--amber);border-radius:16px;padding:28px}
+    .dl .row{display:flex;gap:28px;flex-wrap:wrap}
+    .dl .col{flex:1 1 320px}
+    .small{font-size:14px;color:var(--muted)}
+    code{background:#EEF2FA;padding:1px 6px;border-radius:5px;font-size:14px}
+    footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
+    a{color:var(--brand)}
+    .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+    figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+    figure img{display:block;width:100%;height:auto}
+    figcaption{padding:10px 14px;font-size:14px;color:var(--muted)}
+    .pill{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 10px;margin-left:6px;vertical-align:middle}
+    .on{background:#E3F6EA;color:#1F7A43}.off{background:#EEF2FA;color:#47536B}
+  </style>
+</head>
+<body>
+<script src="/sp-bar.js"></script>
+<header class="topbar"><div class="inner"><a class="brand" href="index.html">SP Solutions</a><a class="back" href="index.html">Back to homepage</a></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">SharePoint Framework web part</div>
+  <h1>LOOP CRM</h1>
+  <p>Leads, deals, accounts, contacts and tasks, a forecast, workflows, quotes and a client delivery view, inside the SharePoint site you already have. Everything is stored in lists on your own site, so your data stays in your tenant and your permissions apply.</p>
+  <div class="btns">
+    <a class="btn btn-a" href="LOOP-CRM-trial.sppkg" download data-gc="download-crm-trial">Download the free trial</a>
+    <a class="btn btn-o" href="#install">How to install</a>
+  </div>
+  <p class="small" style="color:#9FB0CF;margin:14px 0 0">LOOP-CRM-trial.sppkg &middot; version 1.0.0.0 &middot; 178 KB &middot; free for 15 days on each site, counted from first use</p>
+</div></div>
+
+<section><div class="wrap">
+  <h2>What you get</h2>
+  <div class="grid">
+    <div class="card"><h3>Sales pipeline</h3><p>Leads, accounts, contacts and deals on a drag-and-drop board, with probability by stage, stage checks that ask for the details a stage needs, lead conversion, a timeline and change history per record, and several people per deal, each with a role.</p></div>
+    <div class="card"><h3>Forecast and reports</h3><p>Month, quarter or year by person: target, won, commit, best case, pipeline, weighted and gap. Reports for win rate, lost reasons, stage drop-out, age of open deals and sales cycle.</p></div>
+    <div class="card"><h3>Workflows and connections</h3><p>Rules that react to a record being created, changed or left quiet, and can set a field, create a task, send an e-mail or call a webhook. Webhooks (including Teams cards), Excel and CSV import and export, and step-by-step Power Automate recipes for Teams, Excel and Power BI.</p></div>
+    <div class="card"><h3>Your fields, your names</h3><p>Add fields to any record type, rename record types, change the pipeline and picklists, set your colours, logo and currency. Roles for admin, manager, sales rep and read-only, with a Preview as option for admins.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Switch on what you need</h2>
+  <p class="lead">Core features are always there. Optional groups are switched on or off in the web part settings (edit the page, then the web part pane, under Optional features). Switching a group off hides it and stops its automatic behaviour; nothing is deleted, and it comes back when you switch it on again.</p>
+  <table>
+    <tr><th style="width:30%">Group</th><th>What it adds</th><th style="width:110px">New web part</th></tr>
+    <tr><td><b>Core</b></td><td>Dashboard, leads, deals, accounts, contacts, tasks, reports, roles, custom fields, settings</td><td><span class="pill on">Always</span></td></tr>
+    <tr><td><b>Forecast and targets</b></td><td>The forecast screen, targets per person and the stage checks</td><td><span class="pill on">On</span></td></tr>
+    <tr><td><b>Workflows and connections</b></td><td>Workflows, webhooks, import and export, Power Automate recipes</td><td><span class="pill on">On</span></td></tr>
+    <tr><td><b>Products and quotes</b></td><td>A product catalogue, line items on deals, and printable quotes with numbering, tax and validity</td><td><span class="pill off">Off</span></td></tr>
+    <tr><td><b>Lead scoring and auto-assignment</b></td><td>Rules that score leads from 0 to 100 and pick an owner (fixed, round robin or least loaded)</td><td><span class="pill off">Off</span></td></tr>
+    <tr><td><b>Client delivery</b></td><td>Work items and milestones, a portfolio of clients with a red, amber, green health view, a client overview page, decisions, and a printable client status summary</td><td><span class="pill off">Off</span></td></tr>
+    <tr><td><b>Privacy tools</b></td><td>Find, export and erase a person&rsquo;s data, a retention review and consent records. Mail to people marked do-not-contact stays blocked either way</td><td><span class="pill off">Off</span></td></tr>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2>A look at it</h2>
+  <p class="lead">Screens with invented sample data.</p>
+  <div class="shots">
+    <figure><img src="images/loop-crm/dashboard.png" alt="LOOP CRM dashboard with pipeline, weighted forecast, won deals and tasks" loading="lazy"><figcaption>Dashboard: open pipeline, weighted forecast, stage funnel and tasks.</figcaption></figure>
+    <figure><img src="images/loop-crm/deals.png" alt="LOOP CRM deal board with stages" loading="lazy"><figcaption>Deal board with a column per stage.</figcaption></figure>
+    <figure><img src="images/loop-crm/forecast.png" alt="LOOP CRM forecast by person with targets" loading="lazy"><figcaption>Forecast by person against targets.</figcaption></figure>
+    <figure><img src="images/loop-crm/portfolio.png" alt="LOOP CRM client portfolio with health dots" loading="lazy"><figcaption>Client delivery: the portfolio, with health by client.</figcaption></figure>
+    <figure><img src="images/loop-crm/client-overview.png" alt="LOOP CRM client overview with work, milestones and tickets" loading="lazy"><figcaption>Client overview: work in progress, milestones, overdue items and linked tickets.</figcaption></figure>
+    <figure><img src="images/loop-crm/client-summary.png" alt="Printable client status summary" loading="lazy"><figcaption>One-page client status summary, ready to print or save as PDF.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install it</h2>
+  <ol class="steps">
+    <li><b>Upload the package</b><span>Download <code>LOOP-CRM-trial.sppkg</code> and upload it to your tenant or site collection App Catalog. Choose Deploy.</span></li>
+    <li><b>Add it to a site</b><span>If you did not make the solution available to all sites when you deployed it, add the app <b>LOOP CRM</b> to the site. Then put the <b>LOOP CRM</b> web part on a page (a full-width page works best), or use it as a Teams tab.</span></li>
+    <li><b>Create the lists</b><span>A site owner opens the CRM and chooses <b>Create the lists</b>. It creates only what is missing and deletes nothing. The 15-day trial starts the first time the CRM opens with its lists in place.</span></li>
+    <li><b>Look around, then make it yours</b><span>Settings, then Setup and data, can add sample records with invented names. Under Settings you set names, pipeline, roles and fields. Optional features are in the web part settings.</span></li>
+    <li><b>Optional: allow e-mail</b><span>E-mail from workflows and assignment notices use the Microsoft Graph Mail.Send permission, which an admin approves in the SharePoint admin center (API access). The rest of the CRM works without it.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Trial, licence and what to know</h2>
+  <div class="two">
+    <div class="yes"><h3>The trial</h3><ul class="tight">
+      <li>Free, with every feature, for 15 days on each site, counted from the first time the CRM opens there with its lists in place.</li>
+      <li>When it ends, the CRM shows a notice instead of the data screens. Your data stays in your lists.</li>
+      <li>A licence is issued for one Microsoft 365 tenant. Email <a href="mailto:hello@spsolutions.tech?subject=LOOP%20CRM%20licence%20key%20request">hello@spsolutions.tech</a> with your tenant ID, which the notice shows, and we will send a key and the full package.</li>
+    </ul></div>
+    <div class="no"><h3>Good to know</h3><ul class="tight">
+      <li>It runs on SharePoint Online and needs permission to create lists on the site.</li>
+      <li>Lists on SharePoint have a 5,000-item view threshold. The CRM loads its lists into the browser, so it suits teams with thousands, not hundreds of thousands, of records.</li>
+      <li>Some Power Automate recipes use the HTTP trigger, which needs a premium Power Automate licence.</li>
+      <li>Data lives in lists on your site, so site permissions, backup and retention follow your Microsoft 365 setup.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Downloads</h2>
+  <div class="dl"><div class="row">
+    <div class="col">
+      <h3>LOOP CRM trial 1.0.0.0</h3>
+      <p class="small">SharePoint package (.sppkg), 178 KB. Free for 15 days per site.</p>
+      <a class="btn btn-d" href="LOOP-CRM-trial.sppkg" download data-gc="download-crm-trial">Download the trial</a>
+    </div>
+    <div class="col">
+      <h3>Need a hand?</h3>
+      <p class="small">We can set it up with your pipeline, fields and roles, connect it to Teams or Power Automate, or load your data from Excel or another CRM.</p>
+      <a class="btn btn-od" href="mailto:hello@spsolutions.tech?subject=LOOP%20CRM" data-gc="enquire-crm">Email us</a>
+    </div>
+  </div></div>
+</div></section>
+<footer><div class="wrap">&copy; SP Solutions &middot; <a href="index.html">Home</a> &middot; <a href="loop-helpdesk-whats-new.html">LOOP Helpdesk</a> &middot; <a href="index.html#migrate">LOOP Migrate</a></div></footer>
+</body>
+</html>
