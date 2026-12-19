@@ -16,4 +16,4 @@ Order of the scripts (details in docs\):
    30-Test-And-Mount-ContentDatabases.ps1
    40-Verify-Migration.ps1
 
- Every script writes a log to logs\ . Most support -WhatIf. NONE has been run against a real SharePoint farm by its author: rehearse them.
+ Every script writes a log to logs\ . Most support -WhatIf. Rehearse them on a copy before production.

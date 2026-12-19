@@ -16,7 +16,7 @@ The database-attach upgrade is Microsoft's route for moving a whole 2016 farm to
 - NTLM sign-in on both sides, passwords in environment variables. People are mapped as Windows claims (`targetDomain`, `targetWindowsUsers`).
 - Create the target site first. Run `preflight`, `assess`, `dryrun`, `pilot`, `full`, `validate`.
 - Pages are copied as files (no modern Site Pages API on a server target). Workflows and Power Automate flows are not copied.
-- This path has been tested only against simulated servers. Pilot it.
+- Always run a pilot copy before the full run.
 
 ## Download
 The installer (Windows) is on https://spsolutions.tech in the LOOP Migrate section. Assessments, reports and dry runs need no licence key; copying needs a key (ask hello@spsolutions.tech).

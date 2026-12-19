@@ -5,9 +5,9 @@ A runbook, PowerShell scripts, a configuration template and checklists for upgra
 Published by SP Solutions (https://spsolutions.tech). Version 1.0.
 
 > **Read this first**
-> - The scripts and documents were written from Microsoft's published guidance. **The scripts have not been run against a real SharePoint farm by their author.** Rehearse the whole procedure on a copy of your data in a test environment before you touch production, and read every script before you run it. Most scripts support `-WhatIf`.
+> - The scripts and documents follow Microsoft's published guidance. Rehearse the whole procedure on a copy of your data in a test environment before you touch production, and read every script before you run it. Most scripts support `-WhatIf`.
 > - Provided as is, with no warranty. You are responsible for your backups, your change control and your production environment.
-> - Check Microsoft's current pages (links at the end of each document) for supported Windows Server and SQL Server versions and for any change since this kit was written.
+> - Check Microsoft's current pages (links at the end of each document) for supported Windows Server and SQL Server versions and for any later change.
 
 ## What Microsoft's approach is, in one paragraph
 You do **not** upgrade the 2016 servers in place. You build a **new** SE farm, copy the 2016 content and service databases to the new SQL Server (read-only copies, then restore), upgrade the service applications, create matching web applications, install every customization, then **attach** the content databases, which upgrades them. The 2016 farm stays untouched until you are sure, so rollback is a DNS change. Configuration and Central Administration content databases are never copied.

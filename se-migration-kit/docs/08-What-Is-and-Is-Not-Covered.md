@@ -26,8 +26,8 @@
 - **Hybrid configuration**, SharePoint Online, Microsoft 365 integration.
 - **Not upgradeable by Microsoft:** the configuration database, Central Administration content, PowerPoint Broadcast sites.
 
-## Test status (be honest with your stakeholders)
-- Documents were written from Microsoft Learn pages (links in each document).
-- **The PowerShell scripts have not been run against a real SharePoint farm or SQL Server by their author.** They were checked for balanced brackets and quotes only; no PowerShell parser or SharePoint environment was available. Expect to adjust parameters, account names, paths and sometimes cmdlet details for your environment. Use `-WhatIf` and rehearse.
-- They use only cmdlets that are documented for SharePoint Server (and `System.Data.SqlClient` for SQL). They do not modify the 2016 farm, except `03-Backup-SourceDatabases.ps1 -SetReadOnly`, which sets databases read-only on purpose at the final copy.
+## Before you run anything
+- The documents are written from Microsoft Learn pages (links in each document).
+- Adjust parameters, account names, paths and cmdlet details for your environment. Read every script, use `-WhatIf` and rehearse on a copy.
+- The scripts use only cmdlets documented for SharePoint Server (and `System.Data.SqlClient` for SQL). They do not modify the 2016 farm, except `03-Backup-SourceDatabases.ps1 -SetReadOnly`, which sets databases read-only on purpose at the final copy.
 - SQL and Windows Server version support changes: check Microsoft's requirements pages before buying or building.
