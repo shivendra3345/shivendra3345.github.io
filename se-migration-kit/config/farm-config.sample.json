@@ -1,0 +1,76 @@
+{
+  "_readme": "Copy this file to farm-config.json and edit it. It holds NO passwords: scripts ask for them or read the environment variables named here. Remove the _readme and _comment lines if you like.",
+
+  "source": {
+    "_comment": "The SharePoint 2016 farm (read-only use).",
+    "sqlServer": "SQL2016\\SHAREPOINT",
+    "backupShare": "\\\\fileserver\\SPBackups\\sp2016"
+  },
+
+  "target": {
+    "_comment": "The new Subscription Edition farm.",
+    "sqlServer": "SQLSE\\SHAREPOINT",
+    "dataPath": "",
+    "logPath": "",
+    "restoreShare": "\\\\fileserver\\SPBackups\\sp2016"
+  },
+
+  "farm": {
+    "configDatabase": "SPSE_Config",
+    "adminContentDatabase": "SPSE_AdminContent",
+    "centralAdminPort": 2016,
+    "centralAdminAuth": "NTLM",
+    "localServerRole": "SingleServerFarm",
+    "farmAccount": "CONTOSO\\svc-spfarm",
+    "passphraseEnv": "SPSE_FARM_PASSPHRASE"
+  },
+
+  "managedAccounts": [
+    { "account": "CONTOSO\\svc-spwebapp" },
+    { "account": "CONTOSO\\svc-spservices" }
+  ],
+
+  "webApplications": [
+    {
+      "name": "Intranet",
+      "url": "https://intranet.contoso.com",
+      "port": 443,
+      "ssl": true,
+      "applicationPool": "SharePoint - Intranet",
+      "applicationPoolAccount": "CONTOSO\\svc-spwebapp",
+      "authentication": "NTLM",
+      "tempContentDatabase": "SPSE_Temp_Intranet",
+      "managedPaths": [
+        { "path": "teams", "explicit": false }
+      ]
+    }
+  ],
+
+  "contentDatabases": [
+    { "name": "WSS_Content_Intranet_Root", "webApplication": "https://intranet.contoso.com" },
+    { "name": "WSS_Content_Intranet_Teams", "webApplication": "https://intranet.contoso.com" }
+  ],
+
+  "serviceApplications": {
+    "applicationPool": "SharePoint Web Services default",
+    "applicationPoolAccount": "CONTOSO\\svc-spservices",
+    "secureStorePassphraseEnv": "SPSE_SECURESTORE_PASSPHRASE",
+    "businessDataConnectivity": { "name": "BDC Service", "database": "BDC_Service_DB" },
+    "managedMetadata":          { "name": "Managed Metadata Service Application", "database": "Managed Metadata Service_DB", "proxyName": "Managed Metadata Service Application Proxy" },
+    "secureStore":              { "name": "Secure Store Service", "database": "Secure_Store_Service_DB", "proxyName": "Secure Store Service Proxy" },
+    "userProfile":              { "name": "User Profile Service Application", "profileDatabase": "Profile DB", "socialDatabase": "Social DB", "syncDatabase": "Sync DB" },
+    "search":                   { "name": "Search Service Application", "adminDatabase": "Search_Service_Application_DB" }
+  },
+
+  "databasesToCopy": [
+    "WSS_Content_Intranet_Root",
+    "WSS_Content_Intranet_Teams",
+    "Managed Metadata Service_DB",
+    "Secure_Store_Service_DB",
+    "BDC_Service_DB",
+    "Profile DB",
+    "Social DB",
+    "Sync DB",
+    "Search_Service_Application_DB"
+  ]
+}

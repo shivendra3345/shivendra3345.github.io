@@ -1,0 +1,19 @@
+Order of the scripts (details in docs\):
+
+ On the SharePoint 2016 farm (read-only)
+   01-Inventory-2016.ps1                 what is there; build number check
+   02-Test-ContentDatabases-2016.ps1     find problems before the upgrade; fix them on 2016
+   03-Backup-SourceDatabases.ps1         rehearsal: COPY_ONLY backups. Cutover: with -SetReadOnly
+
+ On the new Subscription Edition farm
+   10-Check-Prerequisites-SE.ps1         before installing
+   (install SharePoint SE with Microsoft's Preparation Tool and Setup, patch it)
+   11-New-SEFarm.ps1                     create the farm (or use the Configuration Wizard)
+   (join other servers, configure the farm, install every 2016 customization)
+   20-Restore-Databases.ps1              service databases first, one content database to check, then the rest
+   21-Upgrade-ServiceApplications.ps1    BDC, Managed Metadata, Secure Store, User Profile (Search by hand/with care)
+   12-New-WebApplications.ps1            web applications (Microsoft: after the services database upgrade)
+   30-Test-And-Mount-ContentDatabases.ps1
+   40-Verify-Migration.ps1
+
+ Every script writes a log to logs\ . Most support -WhatIf. NONE has been run against a real SharePoint farm by its author: rehearse them.

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SharePoint 2016 to Subscription Edition Migration Kit | SP Solutions</title>
+  <meta name="description" content="A runbook, PowerShell scripts and checklists for upgrading SharePoint Server 2016 to SharePoint Server Subscription Edition with Microsoft's database-attach approach. Free download.">
+  <style>
+    :root{--navy:#0F1B33;--amber:#FFB020;--line:#DCE3EF;--bg:#F7F9FD;--ink:#1B2536;--muted:#5B6678;--brand:#3B3FC4;--soft:#C7CAF5}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.55}
+    .topbar{position:sticky;top:0;z-index:10;background:rgba(15,27,51,.96);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.12)}
+    .topbar .inner{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+    .brand{color:#fff;text-decoration:none;font-weight:700}
+    .back{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:9px;background:var(--amber);color:#1B1300;text-decoration:none;font-weight:600}
+    .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+    .hero{background:var(--navy);color:#fff;padding:56px 0 48px}
+    .eyebrow{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);margin-bottom:12px}
+    h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 14px}
+    .hero p{font-size:18px;color:#C9D3E6;max-width:760px;margin:0 0 24px}
+    .btns{display:flex;gap:12px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;min-height:46px;padding:11px 22px;border-radius:10px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid transparent}
+    .btn-a{background:var(--amber);color:#1B1300}
+    .btn-o{border-color:#8FA2C7;color:#fff}
+    .btn-d{background:var(--brand);color:#fff}
+    .btn-od{border-color:var(--brand);color:var(--brand)}
+    section{padding:44px 0}
+    h2{font-size:28px;margin:0 0 12px}
+    h3{font-size:19px;margin:0 0 6px}
+    .lead{color:var(--muted);font-size:17px;max-width:800px;margin:0 0 24px}
+    .notice{background:#FFF6E0;border:1px solid #F3D48A;border-radius:12px;padding:16px 20px;margin:0 0 8px}
+    .notice b{color:#7A4B00}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+    .card p{margin:0;color:var(--muted);font-size:15px}
+    ol.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+    ol.steps li{counter-increment:s;position:relative;padding:14px 16px 14px 56px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+    ol.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+    ol.steps b{display:block}
+    ol.steps span{color:var(--muted);font-size:15px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    @media(max-width:760px){.two{grid-template-columns:1fr}}
+    .yes,.no{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+    .yes{border-top:4px solid #2E9E5B}.no{border-top:4px solid #C2410C}
+    ul.tight{margin:8px 0 0;padding-left:20px}
+    ul.tight li{margin-bottom:6px;font-size:15px}
+    table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:15px}
+    th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:#EEF2FA}
+    .dl{background:#fff;border:2px solid var(--amber);border-radius:16px;padding:28px}
+    .dl .row{display:flex;gap:28px;flex-wrap:wrap}
+    .dl .col{flex:1 1 320px}
+    .small{font-size:14px;color:var(--muted)}
+    code{background:#EEF2FA;padding:1px 6px;border-radius:5px;font-size:14px}
+    footer{padding:30px 0 50px;color:var(--muted);font-size:14px;text-align:center}
+    a{color:var(--brand)}
+  </style>
+</head>
+<body>
+<script src="/sp-bar.js"></script>
+<header class="topbar"><div class="inner"><a class="brand" href="index.html">SP Solutions</a><a class="back" href="index.html#migrate">Back to LOOP Migrate</a></div></header>
+
+<div class="hero"><div class="wrap">
+  <div class="eyebrow">Free migration kit</div>
+  <h1>SharePoint 2016 to Subscription Edition</h1>
+  <p>A runbook, PowerShell scripts, a configuration template and checklists for upgrading SharePoint Server 2016 to SharePoint Server Subscription Edition the way Microsoft recommends: a database-attach upgrade into a new farm.</p>
+  <div class="btns">
+    <a class="btn btn-a" href="https://github.com/shivendra3345/shivendra3345.github.io/releases/download/se-migration-kit-v1.0/SharePoint-2016-to-SE-Migration-Kit-1.0.zip" data-gc="download-se-kit">Download the kit (zip)</a>
+    <a class="btn btn-o" href="https://github.com/shivendra3345/shivendra3345.github.io/tree/main/se-migration-kit">Browse the files</a>
+  </div>
+</div></div>
+
+<section><div class="wrap">
+  <div class="notice"><b>Please read before you use it.</b> The documents follow Microsoft's published guidance. The PowerShell scripts have <b>not</b> been run against a real SharePoint farm by their author. They were checked for syntax balance only. Rehearse everything on a copy in a test environment, read each script, and use <code>-WhatIf</code>. Provided as is, with no warranty.</div>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+  <h2>The approach, in one minute</h2>
+  <p class="lead">You do not upgrade the 2016 servers in place. You build a new Subscription Edition farm, copy the 2016 content and service databases to the new SQL Server, upgrade the service applications, create matching web applications, install your customizations, then attach the content databases, which upgrades them. The 2016 farm stays untouched, so rolling back is a DNS change.</p>
+  <ol class="steps">
+    <li><b>Plan and clean up</b><span>Inventory the 2016 farm, patch it to at least build 16.0.4351.1000, run Test-SPContentDatabase and fix what it finds, convert classic-mode web applications to claims.</span></li>
+    <li><b>Build the Subscription Edition farm</b><span>Windows Server 2019, 2022 or 2025 and a supported SQL Server. Install, patch, create the farm, reapply farm settings, install every customization.</span></li>
+    <li><b>Copy the databases</b><span>Back up the content and service databases (never the configuration or Central Administration ones), restore them on the new SQL Server and set them to read-write.</span></li>
+    <li><b>Upgrade the service applications</b><span>Business Data Connectivity, Managed Metadata, Secure Store and User Profile on the restored databases. Search needs its own plan.</span></li>
+    <li><b>Create web applications and attach content</b><span>Same URL and authentication as 2016. Attach the root site collection database first with Mount-SPContentDatabase.</span></li>
+    <li><b>Verify, rehearse, cut over</b><span>Compare with the inventory, test with real users, time the steps, then freeze 2016, take the final copy and switch DNS.</span></li>
+  </ol>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What is in the kit</h2>
+  <div class="grid">
+    <div class="card"><h3>Runbook (9 documents)</h3><p>Overview, planning, building the farm, service applications, copying and attaching databases, testing and cutover, troubleshooting, using LOOP Migrate alongside, and an honest list of what is and is not covered.</p></div>
+    <div class="card"><h3>PowerShell scripts</h3><p>Inventory and pre-upgrade tests on 2016; prerequisite check, farm creation, web applications, database restore, service applications, attach and verification on the new farm. Logs and <code>-WhatIf</code> throughout.</p></div>
+    <div class="card"><h3>Configuration template</h3><p>One JSON file with servers, accounts, web applications, databases and service applications. It holds no passwords.</p></div>
+    <div class="card"><h3>Checklist and run-sheet</h3><p>A tick-list for the whole project and a numbered cutover sheet with owners, plus a rollback plan.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What it covers, and what it does not</h2>
+  <div class="two">
+    <div class="yes"><h3>Covered</h3><ul class="tight">
+      <li>The full database-attach procedure from planning to decommissioning</li>
+      <li>Read-only inventory of the 2016 farm and a pre-upgrade test of every content database</li>
+      <li>New-server prerequisite check</li>
+      <li>Farm creation, claims-based web applications, managed accounts and paths</li>
+      <li>Backup with an optional read-only freeze, restore, and verification</li>
+      <li>Service applications: BDC, Managed Metadata, Secure Store, User Profile, and a careful option for Search administration</li>
+      <li>Test and attach of content databases in order, with upgrade-log summaries</li>
+      <li>Comparison of the new farm with the 2016 inventory</li>
+    </ul></div>
+    <div class="no"><h3>Not covered</h3><ul class="tight">
+      <li>Installing SharePoint itself, joining extra servers, Windows and SQL setup</li>
+      <li>Your customizations: listed, but not installed or ported</li>
+      <li>Search topology and the full re-crawl (the index is never copied)</li>
+      <li>Certificates, IIS bindings, DNS, load balancers, Kerberos</li>
+      <li>Quotas, policies and web.config changes (reapplied by hand)</li>
+      <li>Creating classic-mode web applications (convert to claims on 2016 first)</li>
+      <li>Office Online Server, Workflow Manager, Project Server, hybrid</li>
+      <li>Anything Microsoft cannot upgrade, such as the configuration database and PowerPoint Broadcast sites</li>
+    </ul></div>
+  </div>
+  <p class="small" style="margin-top:14px">Based on Microsoft Learn: <a href="https://learn.microsoft.com/sharepoint/upgrade-and-update/overview-of-the-upgrade-process-subscription-edition">upgrade process overview</a>, <a href="https://learn.microsoft.com/sharepoint/upgrade-and-update/upgrade-databases-subscription-edition">upgrade databases</a> and <a href="https://learn.microsoft.com/sharepoint/upgrade-and-update/upgrade-service-applications-to-sharepoint-server-subscription-edition">upgrade service applications</a>. Check them for changes before you start.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Downloads</h2>
+  <div class="dl"><div class="row">
+    <div class="col">
+      <h3>Migration kit 1.0</h3>
+      <p class="small">Documents, scripts, configuration template and checklists in one zip.</p>
+      <a class="btn btn-d" href="https://github.com/shivendra3345/shivendra3345.github.io/releases/download/se-migration-kit-v1.0/SharePoint-2016-to-SE-Migration-Kit-1.0.zip" data-gc="download-se-kit">Download the kit</a>
+    </div>
+    <div class="col">
+      <h3>LOOP Migrate for Windows 1.1.1 (optional)</h3>
+      <p class="small">For moving only some sites, restructuring, copying changes after cutover, or going to SharePoint Online. It does not replace the database-attach upgrade. Copying needs a license key; assessments and dry runs do not.</p>
+      <a class="btn btn-od" href="https://github.com/shivendra3345/shivendra3345.github.io/releases/download/loop-migrate-v1.1.1/Loop.Migrate.Setup.1.1.1.exe" data-gc="download-migrate-windows">Download the installer</a>
+      <p class="small" style="margin-top:10px">Pilot build, 127 MB. Not yet tested on a real tenant. The installer is also attached to the kit release.</p>
+    </div>
+  </div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Need help?</h2>
+  <p class="lead">We can review your plan, rehearse the upgrade with you or run it. Email <a href="mailto:hello@spsolutions.tech?subject=SharePoint%202016%20to%20Subscription%20Edition">hello@spsolutions.tech</a> with your farm size, number of content databases, authentication type and any custom solutions.</p>
+</div></section>
+<footer><div class="wrap">&copy; SP Solutions &middot; <a href="index.html">Home</a> &middot; <a href="index.html#migrate">LOOP Migrate</a></div></footer>
+</body>
+</html>
