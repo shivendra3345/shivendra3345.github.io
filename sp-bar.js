@@ -19,11 +19,6 @@
     { name: "About", href: "/about.html", desc: "SharePoint and Power Platform consulting", footer: false,
       match: function (p) { return p.indexOf("/about") === 0; } }
   ];
-  var PRODUCTS = [
-    { name: "LOOP Helpdesk", href: "/", match: function (p) { return p === "/" || p === "/index.html" || p.indexOf("/loop-helpdesk") === 0; } },
-    { name: "LOOP CRM", href: "/loop-crm.html", match: function (p) { return p.indexOf("/loop-crm") === 0; } },
-    { name: "LOOP Migrate", href: "/index.html#migrate", match: function (p) { return p.indexOf("/sharepoint-2016-to-subscription") === 0; } }
-  ];
   if (document.getElementById("sp-bar")) return;
   var path = location.pathname || "/";
 
@@ -48,15 +43,6 @@
     "#sp-foot .spf-copy{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#8FA3C4}" +
     "@media (max-width:520px){#sp-bar .spb-brand span{display:none}#sp-bar .spb-brand{margin-right:2px}}" +
     "@media (max-width:760px){#sp-bar .spb-in{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent)}#sp-bar .spb-in.spb-end{-webkit-mask-image:none;mask-image:none}}" +
-    ".lp-tabs{display:flex;gap:4px;align-items:center;margin:0 0 0 18px;flex:none}" +
-    ".lp-tabs a{color:#cbd5e8;text-decoration:none;font:600 14px/1 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:9px 13px;border-radius:999px;white-space:nowrap;border:1px solid transparent}" +
-    ".lp-tabs a:hover{color:#fff;background:rgba(255,255,255,.08)}" +
-    ".lp-tabs a[aria-current=page]{color:#0A1326;background:#FFB020}" +
-    "@media (max-width:1100px){.lp-tabs{margin-left:10px}.lp-tabs a{padding:8px 10px;font-size:13px}}" +
-    "@media (max-width:860px){.lp-tabs{order:5;flex-basis:100%;margin:6px 0 0;overflow-x:auto}}" +
-    ".nav.lp-wrap .nav-inner{flex-wrap:wrap;row-gap:0}" +
-    ".nav.lp-wrap .lp-tabs{order:9;flex-basis:100%;margin:0 0 10px;padding:0;overflow-x:auto}" +
-    "@media (min-width:901px){.nav.lp-wrap .nav-inner{gap:12px}.nav.lp-wrap .nav-links{gap:14px}.nav.lp-wrap .nav-links a{font-size:14px}.nav.lp-wrap .btn-dl .long{display:none}}" +
     "@media print{#sp-bar,#sp-foot{display:none!important}}";
 
   function link(s, cls, inner) {
@@ -96,32 +82,9 @@
   inner.addEventListener("scroll", edge, { passive: true });
   setTimeout(edge, 0);
 
-  // LOOP product tabs: shown in the page's own header, next to its brand
-  function addProducts() {
-    var b = document.querySelector("header .brand");
-    if (!b || document.getElementById("lp-tabs") || !PRODUCTS.some(function (x) { return x.match(path); })) return;
-    var cur = PRODUCTS.filter(function (x) { return x.match(path); })[0];
-    b.textContent = cur.name;
-    b.setAttribute("href", cur.href);
-    if (cur.name === "LOOP Helpdesk" && b.insertAdjacentHTML) b.insertAdjacentHTML("afterbegin", "<i></i>");
-    var t = document.createElement("nav");
-    t.id = "lp-tabs"; t.className = "lp-tabs"; t.setAttribute("aria-label", "LOOP products");
-    PRODUCTS.forEach(function (x) {
-      var a = document.createElement("a");
-      a.href = x.href; a.textContent = x.name;
-      if (x === cur) a.setAttribute("aria-current", "page");
-      t.appendChild(a);
-    });
-    var hd = b.closest("header");
-    if (hd && hd.classList.contains("nav")) { hd.classList.add("lp-wrap"); }
-    else { b.style.marginRight = "0"; t.style.marginRight = "auto"; }
-    b.parentNode.insertBefore(t, b.nextSibling);
-  }
-
   // footer row
   function addFoot() {
     addBar();
-    addProducts();
     if (document.getElementById("sp-foot")) return;
     var f = document.createElement("aside");
     f.id = "sp-foot";
