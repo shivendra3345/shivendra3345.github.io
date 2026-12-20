@@ -8,8 +8,8 @@
   "use strict";
   var ROOT = "https://spsolutions.tech";
   var SITES = [
-    { name: "LOOP", href: "/", desc: "Helpdesk, CRM and Migrate for SharePoint",
-      match: function (p) { return p === "/" || p === "/index.html" || p.indexOf("/loop-") === 0 || p.indexOf("/sharepoint-2016-to-subscription") === 0; } },
+    { name: "LOOP Helpdesk", href: "/", desc: "Helpdesk that runs inside SharePoint",
+      match: function (p) { return p === "/" || p === "/index.html" || p.indexOf("/loop-helpdesk") === 0; } },
     { name: "Spark Lab", href: "/spark-lab/", desc: "500+ science projects for kids",
       match: function (p) { return p.indexOf("/spark-lab") === 0; } },
     { name: "SP Toolbox", href: "/pdf-tools/", desc: "Free PDF and image tools",
