@@ -65,14 +65,34 @@
   <div class="wrap">
     <span class="eyebrow">New release</span>
     <h2>What's new in Loop Helpdesk SPFx</h2>
-    <p class="lead">Version 1.0.0.10: approvals and e-mail designs for custom forms, a My requests page with drafts, folders for forms, and optional e-mail sending through Power Automate, all inside your SharePoint Helpdesk. The LOOP Agent now also says in its comment why it did not assign a ticket.</p>
+    <p class="lead">Version 1.0.0.11: edit the LOOP Agent rules inside Helpdesk, and a more helpful Verify Installation. Everything runs inside your SharePoint Helpdesk.</p>
 
     <div class="grid4">
-      <div class="tile"><b>Form Approvals</b><span>An approver decides from a My approvals list.</span></div>
-      <div class="tile"><b>E-mail Designs</b><span>Locked designs with pictures, rules per form, an e-mail log.</span></div>
-      <div class="tile"><b>My Requests</b><span>Read what you sent, save drafts, copy a request.</span></div>
-      <div class="tile"><b>Form Folders</b><span>Group forms by campaign, department or use case.</span></div>
+      <div class="tile"><b>Agent Rules Editor</b><span>Add, edit, reorder, switch and delete rules in Admin Setup.</span></div>
+      <div class="tile"><b>Try the Rules</b><span>See what the agent would do before it touches a ticket.</span></div>
+      <div class="tile"><b>Verify Installation</b><span>Shows the version and warns about duplicate columns.</span></div>
+      <div class="tile"><b>Safer Provisioning</b><span>Re-checks before creating a lookup column again.</span></div>
     </div>
+
+    <div class="feature" style="grid-template-columns:1fr">
+      <div class="copy">
+        <h3>LOOP Agent rules, inside the app</h3>
+        <ul>
+          <li><strong>Edit without SharePoint:</strong> Admin Setup now has LOOP Agent rules. Add, edit, reorder, switch on or off and delete rules without opening the SharePoint list.</li>
+          <li><strong>Warnings:</strong> rules that can never run or never assign are flagged.</li>
+          <li><strong>Try the rules:</strong> a test box shows what the agent would do for a ticket you describe.</li>
+        </ul>
+        <h3>Verify Installation</h3>
+        <ul>
+          <li><strong>Version shown:</strong> the button and its log show the installed package version next to the schema version, handy when you ask for support.</li>
+          <li><strong>Duplicate columns:</strong> warns when a column the helpdesk uses appears more than once under another internal name. Nothing is deleted automatically; Clean up lists removes the extra ones.</li>
+          <li><strong>Provisioning:</strong> waits and re-checks before it creates a lookup column a second time, which is how a duplicate could appear when SharePoint was slow.</li>
+        </ul>
+        <p><strong>Upgrading:</strong> replace the package in your App Catalog, then run &ldquo;Provision Missing Lists/Columns Only&rdquo; in Admin Setup to refresh the built-in guides.</p>
+      </div>
+    </div>
+
+    <h3>In the previous release (1.0.0.10)</h3>
 
     <div class="feature" style="grid-template-columns:1fr">
       <div class="copy">
@@ -109,7 +129,7 @@
       </div>
     </div>
 
-    <h3>In the previous release (1.0.0.8)</h3>
+    <h3>In an earlier release (1.0.0.8)</h3>
 
     <div class="feature" style="grid-template-columns:1fr">
       <div class="copy">
