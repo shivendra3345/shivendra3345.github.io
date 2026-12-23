@@ -1,8 +1,8 @@
-version: 1.4.3
+version: 1.4.4
 files:
-  - url: https://github.com/shivendra3345/shivendra3345.github.io/releases/download/loop-migrate-v1.4.3/Loop.Migrate.Setup.1.4.3.exe
-    sha512: usmV+kEUMCQO30rjDk+RXvfq6Dzmhwl2PMcpIk35UjnLUYGSTdtqCBcAlJNmWNBO4ZZBvCMMZUCH0nWbY2otGg==
-    size: 127233405
-path: https://github.com/shivendra3345/shivendra3345.github.io/releases/download/loop-migrate-v1.4.3/Loop.Migrate.Setup.1.4.3.exe
-sha512: usmV+kEUMCQO30rjDk+RXvfq6Dzmhwl2PMcpIk35UjnLUYGSTdtqCBcAlJNmWNBO4ZZBvCMMZUCH0nWbY2otGg==
-releaseDate: '2026-12-22T19:06:40.405Z'
+  - url: https://github.com/shivendra3345/shivendra3345.github.io/releases/download/loop-migrate-v1.4.4/Loop.Migrate.Setup.1.4.4.exe
+    sha512: 4+Y2UmqLllRvqSySqHLVU2RwV0lKAJUMlBwdjGYY63pCbH9yGOIxKmIfrHZF+zYEmVrNjxnHqS01sSDW7Tv6ig==
+    size: 127244683
+path: https://github.com/shivendra3345/shivendra3345.github.io/releases/download/loop-migrate-v1.4.4/Loop.Migrate.Setup.1.4.4.exe
+sha512: 4+Y2UmqLllRvqSySqHLVU2RwV0lKAJUMlBwdjGYY63pCbH9yGOIxKmIfrHZF+zYEmVrNjxnHqS01sSDW7Tv6ig==
+releaseDate: '2026-12-23T00:01:28.832Z'
