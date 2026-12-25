@@ -65,14 +65,46 @@
   <div class="wrap">
     <span class="eyebrow">New release</span>
     <h2>What's new in Loop Helpdesk SPFx</h2>
-    <p class="lead">Version 1.0.0.11: edit the LOOP Agent rules inside Helpdesk, and a more helpful Verify Installation. Everything runs inside your SharePoint Helpdesk.</p>
+    <p class="lead">Version 1.0.0.12: better custom forms, article reviewers and a refreshed look. Everything runs inside your SharePoint Helpdesk.</p>
 
     <div class="grid4">
-      <div class="tile"><b>Agent Rules Editor</b><span>Add, edit, reorder, switch and delete rules in Admin Setup.</span></div>
-      <div class="tile"><b>Try the Rules</b><span>See what the agent would do before it touches a ticket.</span></div>
-      <div class="tile"><b>Verify Installation</b><span>Shows the version and warns about duplicate columns.</span></div>
-      <div class="tile"><b>Safer Provisioning</b><span>Re-checks before creating a lookup column again.</span></div>
+      <div class="tile"><b>Form Layouts</b><span>Sections, instructions, half-width questions and a preview.</span></div>
+      <div class="tile"><b>Form Templates</b><span>Start from one of five common requests.</span></div>
+      <div class="tile"><b>Article Reviewers</b><span>Choose who approves an article.</span></div>
+      <div class="tile"><b>Refreshed Screens</b><span>Clearer layout, loading and error messages.</span></div>
     </div>
+
+    <div class="feature" style="grid-template-columns:1fr">
+      <div class="copy">
+        <h3>Custom forms</h3>
+        <ul>
+          <li><strong>Layout:</strong> put questions in sections with instructions, set them to full or half width, change their order and preview the form.</li>
+          <li><strong>Templates:</strong> new starter onboarding, employee leaver, purchase, access or business travel request.</li>
+        </ul>
+        <h3>Knowledge base</h3>
+        <ul>
+          <li><strong>Named reviewer:</strong> send an article to a reviewer, who is e-mailed and can approve or reject it. Members of the new Helpdesk Reviewers group and admins can be chosen.</li>
+        </ul>
+        <h3>E-mail designs</h3>
+        <ul>
+          <li><strong>Side by side:</strong> the editor and preview sit next to each other.</li>
+          <li><strong>Approve and Reject buttons:</strong> open the request ready for the approver to confirm.</li>
+          <li><strong>Your wording:</strong> change the text and colours of the ready-made button, comment box and answers table.</li>
+        </ul>
+        <h3>Everyday use</h3>
+        <ul>
+          <li><strong>New look:</strong> dashboard, ticket, knowledge base and custom forms pages, with an accent colour that follows the site theme.</li>
+          <li><strong>Copy To:</strong> people copied on a ticket now see it in their ticket list.</li>
+          <li><strong>Refresh:</strong> a button on the ticket list shows when it was last updated; admins can switch on automatic refresh.</li>
+          <li><strong>Safer saving:</strong> Submit and Add Comment show Saving while they work, and any file that could not be attached is named.</li>
+          <li><strong>Clearer failures:</strong> a screen that cannot load says so and offers Retry.</li>
+          <li><strong>Duplicate columns:</strong> setup and custom forms no longer add a column twice after a slow or failed request.</li>
+        </ul>
+        <p><strong>Upgrading:</strong> replace the package in your App Catalog, then run &ldquo;Provision Missing Lists/Columns Only&rdquo; in Admin Setup. This adds the reviewer column and group.</p>
+      </div>
+    </div>
+
+    <h3>In the previous release (1.0.0.11)</h3>
 
     <div class="feature" style="grid-template-columns:1fr">
       <div class="copy">
@@ -88,11 +120,10 @@
           <li><strong>Duplicate columns:</strong> warns when a column the helpdesk uses appears more than once under another internal name. Nothing is deleted automatically; Clean up lists removes the extra ones.</li>
           <li><strong>Provisioning:</strong> waits and re-checks before it creates a lookup column a second time, which is how a duplicate could appear when SharePoint was slow.</li>
         </ul>
-        <p><strong>Upgrading:</strong> replace the package in your App Catalog, then run &ldquo;Provision Missing Lists/Columns Only&rdquo; in Admin Setup to refresh the built-in guides.</p>
       </div>
     </div>
 
-    <h3>In the previous release (1.0.0.10)</h3>
+    <h3>In an earlier release (1.0.0.10)</h3>
 
     <div class="feature" style="grid-template-columns:1fr">
       <div class="copy">
